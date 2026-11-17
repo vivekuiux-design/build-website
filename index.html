@@ -61,8 +61,7 @@ main>section,header.hero,footer.foot{scroll-snap-align:start;scroll-snap-stop:no
 main>section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
   padding-block:clamp(56px,7vw,110px)}
 main>section>.wrap{width:100%}
-main>section.talk{min-height:auto;display:block}
-/* the chooser carries the most rows of anything on the page */
+main>section/* the chooser carries the most rows of anything on the page */
 main>section#configure{padding-block:clamp(32px,3.2vw,52px)}
 /* two rows of tags do not need a whole screen of their own */
 main>section#reach{min-height:auto;padding-block:clamp(56px,6.5vw,96px)}
@@ -607,7 +606,9 @@ body.on-light .burger i{background:var(--ink)}
     padding:4px clamp(14px,4vw,19px) clamp(16px,4vw,20px);
     border-radius:0 0 var(--r-s) var(--r-s);color:#fff;
     background:linear-gradient(170deg,#1b1a3a,#2b1c33)}
-  .ch__list{gap:8px}
+  /* stacked, each row is its own height — 1fr spread ten rows down a
+     100vh column and left a screenful of gaps between them */
+  .ch__list{gap:8px;grid-auto-rows:auto;align-content:start}
 }
 
 /* the eleventh: the one that is not on the list.  This is the section's
@@ -806,42 +807,24 @@ body.on-light .burger i{background:var(--ink)}
 /* ═══════════════════════════════════════════════════════════
    18 · TALK
    ═══════════════════════════════════════════════════════════ */
-.talk{padding:clamp(56px,7vw,110px) var(--pad) clamp(30px,4vw,60px);position:relative;z-index:2}
-.talk__c{position:relative;overflow:hidden;max-width:var(--maxw);margin:0 auto;
-  border-radius:var(--r);padding:clamp(28px,4.2vw,82px);
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,72px);
-  background:linear-gradient(152deg,rgba(52,77,161,.32),rgba(194,72,110,.12) 50%,rgba(242,90,76,.08) 78%);
-  box-shadow:inset 0 0 0 1px var(--wline)}
-@media(max-width:940px){.talk__c{grid-template-columns:1fr}}
-.talk__l,.talk__r{position:relative;z-index:1}
-.talk__p{margin-top:19px;max-width:32ch;color:rgba(255,255,255,.56);font-size:15px}
-.f{display:grid;gap:12px}
-.f label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:600;
-  color:rgba(255,255,255,.58)}
-.f input,.f textarea{width:100%;margin-top:8px;padding:15px 17px;border:0;border-radius:13px;
-  background:rgba(7,8,11,.38);color:#fff;font:inherit;font-size:15px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transition:box-shadow .3s}
-.f textarea{min-height:104px;resize:vertical}
-.f input::placeholder,.f textarea::placeholder{color:rgba(255,255,255,.3)}
-.f input:focus,.f textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--accent-2)}
-.f input[aria-invalid="true"],.f textarea[aria-invalid="true"]{box-shadow:inset 0 0 0 1.5px var(--coral)}
-.f__row{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:8px}
-.f__n{font-size:12px;color:rgba(255,255,255,.55)}
 
 /* ═══════════════════════════════════════════════════════════
    19 · FOOTER
    ═══════════════════════════════════════════════════════════ */
 .foot{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;
   padding:clamp(56px,7vw,104px) var(--pad) clamp(24px,3vw,42px)}
+.foot__id{display:grid;gap:clamp(12px,1.6vw,20px);min-width:0;flex:1 1 auto}
+.foot__cta{margin-left:auto;align-self:center;flex:none}
 .foot__t{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;
   padding-bottom:clamp(24px,3vw,42px);border-bottom:1px solid var(--wline)}
-.foot__note{margin-left:auto}
-.foot__note .lede{max-width:25ch;color:rgba(255,255,255,.45)}
+.foot__note{margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.45)}
+/* one line on the web — the 42ch measure was breaking it in two */
+@media(min-width:900px){.foot__note{white-space:nowrap}}
 /* once the row wraps, the auto margin shoves the line to the right edge —
    it has to flush left with the wordmark instead */
 @media(max-width:820px){
-  .foot__note{margin-left:0;width:100%}
-  .foot__note .lede{max-width:34ch}
+  .foot__t{align-items:flex-start}
+  .foot__cta{margin-left:0;align-self:flex-start}
 }
 .foot__big{position:relative;width:clamp(240px,52vw,620px);line-height:0;
   cursor:default;-webkit-user-select:none;user-select:none}
@@ -924,7 +907,7 @@ body.on-light .burger i{background:var(--ink)}
       <a href="#pod">The pod</a><a href="#shift">The shift</a>
       <a href="#configure">Start here</a><a href="#owns">Who owns what</a><a href="#work">Work</a>
     </div>
-    <a class="btn nav__cta" href="#talk" data-mag>
+    <a class="btn nav__cta" href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener" data-mag>
       <span class="btn__t"><s>Get in touch</s><s aria-hidden="true">Get in touch</s></span>
       <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
@@ -936,7 +919,7 @@ body.on-light .burger i{background:var(--ink)}
   <a href="#configure"><span>Start here</span></a>
   <a href="#owns"><span>Who owns what</span></a>
   <a href="#work"><span>Work</span></a>
-  <a href="#talk"><span>Get in touch</span></a>
+  <a href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener"><span>Get in touch</span></a>
 </div>
 
 <main id="main">
@@ -1250,41 +1233,18 @@ body.on-light .burger i{background:var(--ink)}
 </section>
 
 <!-- ───────── TALK ───────── -->
-<section class="talk" id="talk">
-  <div class="talk__c">
-    <div class="talk__l">
-      <h2 class="d2" data-split>Tell us the outcome</h2>
-      <p class="talk__p">We will shape the POD, size the human team, and show you the gates
-        before anything starts.</p>
-    </div>
-    <div class="talk__r">
-      <form class="f" id="cform" novalidate>
-        <div><label for="q1">Your name</label>
-          <input id="q1" name="name" type="text" autocomplete="name" required placeholder="Jane Okafor"></div>
-        <div><label for="q2">Work email</label>
-          <input id="q2" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
-        <div><label for="q3">What are you building?</label>
-          <textarea id="q3" name="brief" required placeholder="Tell us the outcome you need…"></textarea></div>
-        <div class="f__row">
-          <button class="btn" type="submit" data-mag>
-            <span class="btn__t"><s>Send the brief</s><s aria-hidden="true">Send the brief</s></span>
-            <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-        </div>
-        <p class="f__n" id="formMsg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
 
 </main>
 
 <footer class="foot">
   <div class="foot__t">
-    <div class="foot__big" id="footBig"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg><i aria-hidden="true"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg></i></div>
-    <div class="foot__note">
-      <p class="lede">Part of Truminds.
-        Engineers, AI agents, and a method that holds up.</p>
+    <div class="foot__id">
+      <div class="foot__big" id="footBig"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg><i aria-hidden="true"><svg class="bsm" viewBox="0 0 132 21" aria-hidden="true" focusable="false"><use href="#bsMark"/></svg></i></div>
+      <p class="foot__note">Part of Truminds. Engineers, AI agents, and a method that holds up.</p>
     </div>
+    <a class="btn foot__cta" href="https://www.truminds.com/en/contactUs" target="_blank" rel="noopener" data-mag>
+      <span class="btn__t"><s>Talk to Truminds</s><s aria-hidden="true">Talk to Truminds</s></span>
+      <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
   <div class="foot__b">
     <span>© 2026 Truminds. All rights reserved.</span>
@@ -1500,6 +1460,7 @@ const ROLES=['Architecture','Product','Full-stack','Backend','Frontend','Databas
   'Design','Support'];
 const DOMAINS=['Enterprise networking','Telecom','Embedded','IoT','Digital','Identity','Fintech',
   'Media','Any new domain'];
+const CONTACT='https://www.truminds.com/en/contactUs';
 const TICKER=['10 POD kits','1 specialist + 1 AI agent','Every SDLC phase',
   'Greenfield and brownfield','Humans approve every real change','AI never merges',
   'Human accountability for outcomes','Buy an outcome'];
@@ -2107,14 +2068,8 @@ const Cfg = (function(){
     const b=e.target.closest('.ch__o'); if(b) show(+b.dataset.i);
   });
 
-  /* carry the choice into the brief at the bottom of the page */
-  function take(i){
-    const f=$('#q3');
-    if(i!=null && f && !f.value) f.value=KITS[i].out;
-    const t=$('#talk');
-    if(t) Scroll.to(t.getBoundingClientRect().top+scrollY-80);
-    setTimeout(()=>{ const n=$('#q1'); n && n.focus(); },700);
-  }
+  /* the brief now lives on truminds.com, so every pod CTA leaves for it */
+  function take(){ open(CONTACT,'_blank','noopener'); }
   go.addEventListener('click',()=>take(cur));
   custom && custom.addEventListener('click',()=>take(null));
 
@@ -2526,26 +2481,6 @@ $$('[data-split]').forEach(splitWords);
 if(!RM){ const g=$('.grain'); let a=0;
   Loop.add(dt=>{ a+=dt*.002; g.style.transform=
     `translate3d(${(Math.sin(a)*14).toFixed(1)}px,${(Math.cos(a*.8)*14).toFixed(1)}px,0)`; }); }
-
-/* ═══════════════════════════════════════════════════════════
-   FORM
-   ═══════════════════════════════════════════════════════════ */
-$('#cform').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=e.currentTarget, msg=$('#formMsg');
-  const bad=[...f.querySelectorAll('[required]')].filter(i=>{
-    const ok = i.type==='email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value) : i.value.trim().length>0;
-    i.setAttribute('aria-invalid', ok?'false':'true');
-    return !ok;
-  });
-  if(bad.length){
-    msg.textContent='Please complete the highlighted fields.';
-    bad.forEach(i=>i.setAttribute('aria-describedby','formMsg'));
-    bad[0].focus(); return;
-  }
-  [...f.querySelectorAll('[required]')].forEach(i=>i.removeAttribute('aria-describedby'));
-  msg.textContent='Thanks — prototype only, no form is connected yet.';
-});
 
 /* final measure */
 addEventListener('load',()=>{ ST.measure(); ST.run(); Scroll.sync(); });
