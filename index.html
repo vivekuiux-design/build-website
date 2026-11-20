@@ -152,10 +152,13 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 .idx{font-size:11.5px;letter-spacing:.06em;color:var(--faint);font-variant-numeric:tabular-nums}
 .eyebrow{display:inline-flex;align-items:center;font-size:10.5px;letter-spacing:.21em;
   text-transform:uppercase;color:rgba(255,255,255,.52);font-weight:500}
-.lede{font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.62;max-width:38ch}
+/* the lede fills its column — a 38ch measure stopped it short of the edge */
+.lede{font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.62}
 
-.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);
-  gap:clamp(14px,3vw,56px);align-items:start}
+/* same two columns as the statement block above, so every lede starts
+   exactly where the cards there start */
+.shead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(24px,5vw,80px);align-items:start}
 @media(max-width:940px){.shead{grid-template-columns:1fr;gap:12px}}
 
 /* split text */
@@ -309,7 +312,7 @@ body.on-light .burger i{background:var(--ink)}
 .hero.go .fade{opacity:1;transform:none}
 .hero.go .fade.f1{transition-delay:.42s}
 .hero.go .fade.f2{transition-delay:.56s}
-.hero__sub{margin-top:clamp(18px,2.2vw,28px);max-width:52ch;margin-inline:auto;
+.hero__sub{margin-top:clamp(18px,2.2vw,28px);max-width:78ch;margin-inline:auto;
   font-size:clamp(15.5px,1.15vw,19px);color:rgba(255,255,255,.6)}
 .hero__row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
   gap:clamp(12px,1.6vw,20px);margin-top:clamp(26px,3.2vw,46px)}
@@ -521,19 +524,25 @@ body.on-light .burger i{background:var(--ink)}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ch__kicker{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
   font-weight:700;background:var(--grad-d);-webkit-background-clip:text;
-  background-clip:text;color:transparent;transition:opacity .3s var(--e)}
+  background-clip:text;color:transparent}
 .ch__q{margin:6px 0 0;font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:400;
   letter-spacing:-.038em;line-height:1.16;color:#fff;
-  transition:opacity .3s var(--e),transform .36s var(--e)}
-.ch__short{margin:7px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.6);
-  transition:opacity .3s var(--e)}
-.chooser.swap .ch__q,.chooser.swap .ch__kicker,.chooser.swap .ch__short{opacity:0}
-.chooser.swap .ch__q{transform:translateY(8px)}
+  }
+.ch__short{margin:7px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.6)}
+/* the panel's entry, replayed on every change — cheaper and more reliable
+   than fading out on a timer and writing the new kit in afterwards */
+@keyframes chIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.ch__panel .ch__kicker{animation:chIn .34s var(--e) both}
+.ch__panel .ch__q{animation:chIn .34s .03s var(--e) both}
+.ch__panel .ch__short{animation:chIn .34s .06s var(--e) both}
+.ch__panel .ch__out{animation:chIn .34s .09s var(--e) both}
+.ch__panel .ch__seats{animation:chIn .34s .12s var(--e) both}
+.ch__panel .ch__dels{animation:chIn .34s .15s var(--e) both}
 .ch__out{margin:clamp(14px,1.8vw,22px) 0 0;padding-top:clamp(12px,1.5vw,18px);
   border-top:1px solid var(--wline);font-size:13.5px;line-height:1.4;
   color:rgba(255,255,255,.62);transition:opacity .3s var(--e)}
 /* one row per augmented seat — the specialist, and the AI agent beside them */
-.ch__seats{margin-top:clamp(14px,1.8vw,22px);transition:opacity .3s var(--e)}
+.ch__seats{margin-top:clamp(14px,1.8vw,22px)}
 .seat{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);
   align-items:center;gap:0 10px;padding:7px 0;border-top:1px solid var(--wline)}
 .seat span{font-size:13px;color:#fff;letter-spacing:-.012em}
@@ -544,8 +553,7 @@ body.on-light .burger i{background:var(--ink)}
 .seat--h span,.seat--h i{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
   font-weight:600;color:rgba(255,255,255,.42)}
 .seat--h::before{content:""}
-.ch__dels{margin-top:clamp(16px,2vw,24px);margin-bottom:clamp(18px,2.4vw,30px);
-  transition:opacity .3s var(--e)}
+.ch__dels{margin-top:clamp(16px,2vw,24px);margin-bottom:clamp(18px,2.4vw,30px)}
 .ch__dels h4{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:600;
   color:rgba(255,255,255,.42);margin:0 0 8px}
 .ch__dels ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
@@ -553,7 +561,6 @@ body.on-light .burger i{background:var(--ink)}
   color:rgba(255,255,255,.72)}
 .ch__dels li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:1px;
   background:rgba(255,255,255,.4)}
-.chooser.swap .ch__out,.chooser.swap .ch__seats,.chooser.swap .ch__dels{opacity:0}
 @media(max-width:520px){.seat{grid-template-columns:1fr;gap:2px}.seat::before{display:none}}
 .ch__cta{margin-top:auto;align-self:flex-start}
 
@@ -563,9 +570,9 @@ body.on-light .burger i{background:var(--ink)}
   grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
   width:100%;text-align:left;border:0;cursor:pointer;border-radius:var(--r-s);
   padding:clamp(8px,.85vw,11px) clamp(12px,1.2vw,16px);
-  background:rgba(9,9,11,.035);color:var(--ink);
-  transition:background .3s var(--e),color .3s var(--e),transform .4s var(--spring)}
-.ch__o:hover{background:rgba(9,9,11,.075);transform:translateX(3px)}
+  background:rgba(9,9,11,.035);color:var(--ink)}
+.ch__o{transition:background .18s linear,color .18s linear}
+.ch__o:hover{background:rgba(9,9,11,.08)}
 .ch__o[aria-selected="true"]{background:linear-gradient(120deg,#1b1a3a,#2b1c33);color:#fff}
 /* one compact row per kit, so all ten and the custom card fit a screen */
 .ch__o{grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:baseline}
@@ -609,6 +616,13 @@ body.on-light .burger i{background:var(--ink)}
   /* stacked, each row is its own height — 1fr spread ten rows down a
      100vh column and left a screenful of gaps between them */
   .ch__list{gap:8px;grid-auto-rows:auto;align-content:start}
+  /* a finger needs more than an 8px row, and needs to see it can open */
+  .ch__o{padding:15px 16px;grid-template-columns:24px minmax(0,1fr) auto;
+    gap:0 12px;min-height:56px}
+  .ch__o b{font-size:15px}
+  .ch__o em{font-size:11.5px}
+  .ch__o:active{background:rgba(9,9,11,.12)}
+  .ch__dgo{min-height:44px}
 }
 
 /* the eleventh: the one that is not on the list.  This is the section's
@@ -706,12 +720,12 @@ body.on-light .burger i{background:var(--ink)}
   box-shadow:inset 0 0 0 1px var(--line)}
 .case__art svg{will-change:transform}
 .case__m{display:flex;flex-direction:column}
-.case__kit{align-self:flex-start;padding:6px 13px;border-radius:999px;font-size:9.5px;
-  letter-spacing:.13em;text-transform:uppercase;background:#e6ebf7;color:var(--accent);font-weight:700}
-.case__m h3{margin-top:16px;font-size:clamp(1.3rem,2.4vw,2.15rem);font-weight:500;
+.case__m h3{margin-top:0;font-size:clamp(1.3rem,2.4vw,2.15rem);font-weight:500;
   letter-spacing:-.04em;line-height:1.12;color:var(--ink)}
 .case__m p{margin-top:13px;font-size:14px;color:var(--mute);max-width:42ch}
-.case__pod{margin-top:auto;padding-top:clamp(22px,3vw,40px)}
+/* share the slack above and below, instead of pushing the pod down */
+.case__pod{margin-block:auto;padding-top:clamp(18px,2.4vw,32px);
+  padding-bottom:clamp(14px,2vw,26px)}
 .case__pod svg{display:block;width:100%;height:auto;max-width:520px}
 .case__n{margin-top:clamp(20px,2.6vw,36px);padding-top:0;
   display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
@@ -793,10 +807,12 @@ body.on-light .burger i{background:var(--ink)}
    17 · REACH
    ═══════════════════════════════════════════════════════════ */
 .reach{margin-top:clamp(32px,4.4vw,62px);overflow:hidden;cursor:grab;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .reach.drag{cursor:grabbing}
-.mq{display:flex;gap:9px;width:max-content;will-change:transform}
+.mq{display:flex;gap:9px;width:max-content;will-change:transform;
+  -webkit-user-drag:none}
 .mq+.mq{margin-top:9px}
 .tag{flex:none;padding:13px 23px;border-radius:999px;font-size:13.5px;font-weight:500;
   color:rgba(255,255,255,.55);background:rgba(255,255,255,.04);
@@ -1444,13 +1460,13 @@ const KITS=[
   ['Delivery','Delivery Lead','Owns delivery feasibility, commitments, risks and planning decisions.','AI Estimation & Planning Agent','Generates WBS, identifies dependencies and prepares estimate and schedule drafts.']]}];
 
 const CASES=[
- {kit:'02 · Digital Product Build',name:'TruSales',t:'A CRM built from scratch, agent-first',
+ {name:'TruSales',t:'A CRM built from scratch, agent-first',
   p:'A licensed CRM and its enrichment stack, replaced with an in-house platform in a single quarter.',
   n:[['17 wks','start to platform'],['5,239','tests passing'],['~160K','lines of code']]},
- {kit:'01 · Application Modernization',name:'TruIAM',t:'Three identity services rebuilt, nothing downstream changed',
+ {name:'TruIAM',t:'Three identity services rebuilt, nothing downstream changed',
   p:'Every endpoint kept its exact request and response, so the front end needed no work at all.',
   n:[['0','production incidents'],['99','endpoints checked'],['9.5 hrs','to stand up the method']]},
- {kit:'10 · Discovery Sprint',name:'Background verification',t:'Measuring whether AI was actually helping',
+ {name:'Background verification',t:'Measuring whether AI was actually helping',
   p:'AI was already in daily use across regulated markets, with no evidence either way. We found the evidence.',
   n:[['222','defects traced'],['26','agents proven'],['6.5–22x','modelled return']]}];
 /* the disciplines the catalogue actually staffs, paired seat for paired seat */
@@ -1713,7 +1729,7 @@ CASES.forEach((c,i)=>{
             <stop stop-color="#344da1"/><stop offset=".55" stop-color="#c2486e"/>
             <stop offset="1" stop-color="#f25a4c"/></linearGradient></defs>
           <rect width="560" height="360" fill="#f5f6fa"/>${ART(i)}</svg></figure>
-      <div class="case__m"><span class="case__kit">${c.kit}</span>
+      <div class="case__m">
         <h3>${c.t}</h3><p>${c.p}</p>
         <figure class="case__pod" aria-label="The pod that delivered this outcome">
           <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">${POD(i)}</svg>
@@ -1991,6 +2007,7 @@ const Cfg = (function(){
 (function(){
   const list=$('#chList'), q=$('#chQ'), out=$('#chOut'), seats=$('#chSeats'),
         dels=$('#chDels'), kick=$('#chKick'), shortp=$('#chShort'),
+        panel=$('.ch__panel'),
         go=$('#chGo'), box=$('.chooser'), custom=$('#chCustom');
   if(!list||!q) return;
   const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
@@ -2029,20 +2046,27 @@ const Cfg = (function(){
     list.appendChild(item);
   });
 
+  /* The old swap faded the panel out, then wrote the new kit in on a 190ms
+     timer.  Sweeping the pointer down ten rows queued ten of those timers,
+     so the panel stuttered and sometimes settled on a row you had already
+     left.  Now the content is written immediately and a short CSS animation
+     is replayed — no timers, nothing to land out of order. */
+  const panes=[kick,q,shortp,out,seats,dels];
+  function paint(i){
+    const k=KITS[i];
+    kick.textContent='POD '+k.no+' · '+k.cat;
+    q.textContent=k.n;
+    shortp.textContent=k.short;
+    out.textContent=k.out;
+    seats.innerHTML=seatRows(k);
+    dels.innerHTML=delList(k);
+    if(!RM) panes.forEach(n=>{ n.style.animation='none';
+      void n.offsetWidth; n.style.animation=''; });
+  }
   function show(i){
     if(i===cur) return;
     cur=i;
-    const k=KITS[i];
-    box.classList.add('swap');
-    setTimeout(()=>{
-      kick.textContent='POD '+k.no+' · '+k.cat;
-      q.textContent=k.n;
-      shortp.textContent=k.short;
-      out.textContent=k.out;
-      seats.innerHTML=seatRows(k);
-      dels.innerHTML=delList(k);
-      box.classList.remove('swap');
-    },190);
+    paint(i);
     $$('.ch__o',list).forEach((b,n)=>{
       b.setAttribute('aria-selected', n===i?'true':'false');
       b.setAttribute('aria-expanded', n===i?'true':'false');
@@ -2051,11 +2075,29 @@ const Cfg = (function(){
 
   list.addEventListener('click',e=>{
     const g=e.target.closest('[data-go]'); if(g){ take(+g.dataset.go); return; }
-    const b=e.target.closest('.ch__o'); if(b) show(+b.dataset.i);
+    const b=e.target.closest('.ch__o'); if(!b) return;
+    const i=+b.dataset.i;
+    /* on the stacked layout the row is a disclosure: tapping the open one shuts it */
+    if(TOUCH && i===cur){ cur=-1; b.setAttribute('aria-selected','false');
+      b.setAttribute('aria-expanded','false'); return; }
+    show(i);
+    if(TOUCH) requestAnimationFrame(()=>{
+      const r=b.getBoundingClientRect();
+      if(r.top<70) Scroll.to(r.top+scrollY-80);
+    });
   });
-  if(!TOUCH) list.addEventListener('pointerover',e=>{
-    const b=e.target.closest('.ch__o'); if(b) show(+b.dataset.i);
-  });
+  /* a little hover intent, so crossing rows on the way somewhere does not
+     repaint the panel ten times */
+  let hoverT=0;
+  if(!TOUCH){
+    list.addEventListener('pointerover',e=>{
+      const b=e.target.closest('.ch__o'); if(!b) return;
+      clearTimeout(hoverT);
+      const i=+b.dataset.i;
+      hoverT=setTimeout(()=>show(i),55);
+    });
+    list.addEventListener('pointerleave',()=>clearTimeout(hoverT));
+  }
   list.addEventListener('keydown',e=>{
     let n=null;
     if(e.key==='ArrowDown') n=(cur+1)%KITS.length;
@@ -2073,7 +2115,30 @@ const Cfg = (function(){
   go.addEventListener('click',()=>take(cur));
   custom && custom.addEventListener('click',()=>take(null));
 
+  /* Kits have different numbers of seats, so the panel changed height as you
+     hovered.  The list rows are 1fr of the same grid row, so they changed
+     height too — which slid the next row under the cursor, which selected it,
+     which resized again.  That is the dance between 07 and 08.  Reserve the
+     tallest kit's height once and nothing moves again. */
+  function sizePanel(){
+    if(!panel || getComputedStyle(panel).display==='none'){ return; }
+    const keep=cur;
+    panel.style.minHeight='0px';
+    panel.style.height='auto';
+    let max=0;
+    for(let i=0;i<KITS.length;i++){ paint(i); max=Math.max(max,panel.scrollHeight); }
+    panel.style.height='';
+    panel.style.minHeight=(Math.ceil(max)+1)+'px';   /* +1 kills a sub-pixel wobble */
+    paint(keep<0?0:keep);
+  }
+
   show(0);
+  sizePanel();
+  if(document.fonts) document.fonts.ready.then(sizePanel);
+  let szT=0;
+  addEventListener('resize',()=>{ clearTimeout(szT);
+    szT=setTimeout(()=>{ if(panel) panel.style.minHeight='0px'; sizePanel(); },180); },
+    {passive:true});
 })();
 
 /* ═══════════════════════════════════════════════════════════
@@ -2315,7 +2380,11 @@ void main(){
   lanes.forEach(l=>{ if(!groups.has(l.box)) groups.set(l.box,[]); groups.get(l.box).push(l); });
   groups.forEach((ls,box)=>{
     let down=false, sx=0, moved=0;
+    /* a drag inside a row of text is a text selection unless we say otherwise */
+    box.addEventListener('dragstart',e=>e.preventDefault());
+    box.addEventListener('selectstart',e=>{ if(down) e.preventDefault(); });
     box.addEventListener('pointerdown',e=>{ down=true; moved=0; sx=e.clientX;
+      e.preventDefault();
       box.classList.add('drag'); box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove',e=>{ if(!down) return;
       const d=e.clientX-sx; sx=e.clientX; moved+=Math.abs(d);
