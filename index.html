@@ -62,7 +62,7 @@ main>section{min-height:100vh;display:flex;flex-direction:column;justify-content
   padding-block:clamp(56px,7vw,110px)}
 main>section>.wrap{width:100%}
 main>section/* the chooser carries the most rows of anything on the page */
-main>section#configure{padding-block:clamp(32px,3.2vw,52px)}
+main>section#configure{padding-block:clamp(26px,2.4vw,40px)}
 /* two rows of tags do not need a whole screen of their own */
 main>section#reach{min-height:auto;padding-block:clamp(56px,6.5vw,96px)}
 @media(max-width:860px){main>section{min-height:auto}html{scroll-snap-type:none}}
@@ -158,7 +158,8 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
 /* same two columns as the statement block above, so every lede starts
    exactly where the cards there start */
 .shead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
-  gap:clamp(24px,5vw,80px);align-items:start}
+  gap:clamp(24px,5vw,80px);align-items:center;
+  margin-bottom:clamp(22px,2.8vw,40px)}
 @media(max-width:940px){.shead{grid-template-columns:1fr;gap:12px}}
 
 /* split text */
@@ -408,7 +409,7 @@ body.on-light .burger i{background:var(--ink)}
 
 /* ── the shift: a diagram, not a table ── */
 .sw{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.4vw,34px);
-  align-items:center;margin-top:clamp(28px,4vw,54px)}
+  align-items:center}
 @media(max-width:940px){.sw{grid-template-columns:1fr;gap:18px}}
 .sw__c{margin:0;border-radius:var(--r);padding:clamp(18px,2.2vw,28px);
   background:rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px var(--wline)}
@@ -430,7 +431,7 @@ body.on-light .burger i{background:var(--ink)}
 .sw__out{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.5;stroke-dasharray:5 5}
 .sw__ic{fill:rgba(255,255,255,.88)}
 .sw__ic--ai{fill:#3ddc97}
-.sw__nl{font-size:10.5px;letter-spacing:.02em;fill:rgba(255,255,255,.6)}
+.sw__nl{font-size:9px;letter-spacing:0;fill:rgba(255,255,255,.62)}
 .sw__nl--ai{fill:rgba(61,220,151,.95);font-weight:600}
 .sw__mid{display:flex;flex-direction:column;align-items:center;gap:10px;
   font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
@@ -439,7 +440,7 @@ body.on-light .burger i{background:var(--ink)}
 
 
 /* ── the pod: an annotated schematic — callouts around the diagram ── */
-.podgrid{display:grid;margin-top:clamp(14px,2vw,26px);
+.podgrid{display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;
   gap:clamp(18px,2.4vw,34px) clamp(18px,2.6vw,40px)}
 .podviz{grid-column:1 / -1;grid-row:1;justify-self:center;
@@ -482,6 +483,9 @@ body.on-light .burger i{background:var(--ink)}
   /* knock the connector lines out from behind each label */
   paint-order:stroke;stroke:var(--void);stroke-width:3.5px;stroke-linejoin:round}
 .vlbl.ai{fill:#6fe7b4;font-weight:600}
+.vfte{font-size:9px;letter-spacing:.04em;fill:rgba(255,255,255,.5);pointer-events:none;
+  paint-order:stroke;stroke:var(--void);stroke-width:3.5px;stroke-linejoin:round}
+.vfte.ai{fill:rgba(111,231,180,.85)}
 .vhub-t{font-size:14px;font-weight:600;letter-spacing:-.03em;fill:#fff;pointer-events:none}
 .vhub-s{font-size:8.5px;font-weight:600;letter-spacing:.14em;fill:rgba(255,255,255,.72);
   pointer-events:none}
@@ -511,38 +515,31 @@ body.on-light .burger i{background:var(--ink)}
 }
 
 /* ═══════════════════════════════════════════════════════════
-   12 · THE CHOOSER — your sentence on the left, the ten on the right
+   12 · THE CHOOSER — the pod on the left, the five on the right
    ═══════════════════════════════════════════════════════════ */
 .chooser{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-  gap:clamp(18px,2.4vw,38px);align-items:stretch;margin-top:clamp(16px,1.8vw,26px)}
+  gap:clamp(16px,1.9vw,30px);align-items:stretch}
 @media(max-width:1020px){.chooser{grid-template-columns:1fr;gap:26px}}
 
 /* left: the answer */
 .ch__panel{display:flex;flex-direction:column;height:100%;
-  border-radius:var(--r);padding:clamp(20px,2.1vw,30px);color:#fff;overflow:hidden;
+  border-radius:var(--r);padding:clamp(18px,1.7vw,24px);color:#fff;overflow:hidden;
   background:linear-gradient(152deg,#1b1a3a 0%,#241c3c 42%,#2b1c33 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ch__kicker{margin:0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
   font-weight:700;background:var(--grad-d);-webkit-background-clip:text;
   background-clip:text;color:transparent}
-.ch__q{margin:6px 0 0;font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:400;
+.ch__q{margin:5px 0 0;font-size:clamp(1.15rem,1.5vw,1.4rem);font-weight:400;
   letter-spacing:-.038em;line-height:1.16;color:#fff;
   }
-.ch__short{margin:7px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.6)}
+.ch__short{margin:6px 0 0;font-size:12.5px;line-height:1.38;color:rgba(255,255,255,.6)}
 /* the panel's entry, replayed on every change — cheaper and more reliable
    than fading out on a timer and writing the new kit in afterwards */
 @keyframes chIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .ch__panel .ch__kicker{animation:chIn .34s var(--e) both}
 .ch__panel .ch__q{animation:chIn .34s .03s var(--e) both}
 .ch__panel .ch__short{animation:chIn .34s .06s var(--e) both}
-.ch__panel .ch__out{animation:chIn .34s .09s var(--e) both}
-.ch__panel .ch__seats{animation:chIn .34s .12s var(--e) both}
 .ch__panel .ch__dels{animation:chIn .34s .15s var(--e) both}
-.ch__out{margin:clamp(14px,1.8vw,22px) 0 0;padding-top:clamp(12px,1.5vw,18px);
-  border-top:1px solid var(--wline);font-size:13.5px;line-height:1.4;
-  color:rgba(255,255,255,.62);transition:opacity .3s var(--e)}
-/* one row per augmented seat — the specialist, and the AI agent beside them */
-.ch__seats{margin-top:clamp(14px,1.8vw,22px)}
 .seat{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);
   align-items:center;gap:0 10px;padding:7px 0;border-top:1px solid var(--wline)}
 .seat span{font-size:13px;color:#fff;letter-spacing:-.012em}
@@ -553,18 +550,25 @@ body.on-light .burger i{background:var(--ink)}
 .seat--h span,.seat--h i{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
   font-weight:600;color:rgba(255,255,255,.42)}
 .seat--h::before{content:""}
-.ch__dels{margin-top:clamp(16px,2vw,24px);margin-bottom:clamp(18px,2.4vw,30px)}
-.ch__dels h4{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:600;
-  color:rgba(255,255,255,.42);margin:0 0 8px}
-.ch__dels ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.ch__dels li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.4;
+.ch__dels{margin-top:clamp(11px,1.3vw,15px);margin-bottom:clamp(10px,1.2vw,14px);
+  padding-top:clamp(10px,1.1vw,13px);border-top:1px solid var(--wline)}
+.ch__lib{margin:0 0 clamp(11px,1.3vw,16px);padding-top:clamp(10px,1.1vw,13px);
+  border-top:1px solid var(--wline);font-size:11.5px;line-height:1.42;
+  color:rgba(255,255,255,.45)}
+.ch__lib b{display:block;font-weight:600;font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:#6fe7b4;margin-bottom:5px}
+.ch__panel .ch__lib{animation:chIn .34s .18s var(--e) both}
+h4.sr-only,.ch__dels h4{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+  font-weight:600;color:rgba(255,255,255,.42);margin:0 0 9px}
+.ch__dels ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ch__dels li{position:relative;padding-left:13px;font-size:12px;line-height:1.38;
   color:rgba(255,255,255,.72)}
 .ch__dels li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:1px;
   background:rgba(255,255,255,.4)}
 @media(max-width:520px){.seat{grid-template-columns:1fr;gap:2px}.seat::before{display:none}}
 .ch__cta{margin-top:auto;align-self:flex-start}
 
-/* right: the ten sentences */
+/* right: the five pods */
 .ch__list{display:grid;gap:3px;grid-auto-rows:1fr;align-content:stretch}
 .ch__o{position:relative;overflow:hidden;display:grid;
   grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
@@ -574,7 +578,7 @@ body.on-light .burger i{background:var(--ink)}
 .ch__o{transition:background .18s linear,color .18s linear}
 .ch__o:hover{background:rgba(9,9,11,.08)}
 .ch__o[aria-selected="true"]{background:linear-gradient(120deg,#1b1a3a,#2b1c33);color:#fff}
-/* one compact row per kit, so all ten and the custom card fit a screen */
+/* one compact row per pod, so all five and the custom card fit a screen */
 .ch__o{grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:baseline}
 .ch__o u{text-decoration:none;font-size:10px;letter-spacing:.06em;font-weight:700;
   font-variant-numeric:tabular-nums;color:var(--faint)}
@@ -583,11 +587,14 @@ body.on-light .burger i{background:var(--ink)}
 .ch__o s{display:none}
 .ch__o em{justify-self:end}
 .ch__o[aria-selected="true"] u{color:rgba(255,255,255,.5)}
-@media(min-width:1180px){
-  .ch__o{grid-template-columns:22px minmax(0,1fr) auto auto;gap:0 14px}
-  .ch__o s{display:block;text-decoration:none;font-size:11px;color:var(--faint);
-    white-space:nowrap}
-}
+/* five pods, so each row can carry its one-liner */
+.ch__o{grid-template-columns:24px minmax(0,1fr) auto;align-items:center;
+  padding:clamp(10px,1vw,13px) clamp(12px,1.2vw,16px)}
+.ch__o b{font-size:clamp(13px,1.05vw,14.5px);line-height:1.22}
+.ch__o s{grid-column:2;text-decoration:none;display:block;margin-top:2px;
+  font-size:11px;line-height:1.32;color:var(--faint)}
+.ch__o u{align-self:start;margin-top:2px}
+.ch__o em{align-self:center}
 .ch__o em{font-style:normal;font-size:11px;font-weight:600;white-space:nowrap;
   font-variant-numeric:tabular-nums;color:var(--mute);transition:color .3s var(--e)}
 .ch__o[aria-selected="true"] em{color:var(--accent-2)}
@@ -626,15 +633,15 @@ body.on-light .burger i{background:var(--ink)}
 }
 
 /* the eleventh: the one that is not on the list.  This is the section's
-   real call to action, so it is built to outweigh the ten tiles above it. */
+   real call to action, so it is built to outweigh the five tiles above it. */
 @keyframes kcSlot{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.42)}
   60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
-.kc__or{display:flex;align-items:center;gap:16px;margin-top:clamp(14px,1.8vw,24px);
+.kc__or{display:flex;align-items:center;gap:16px;margin-top:clamp(11px,1.3vw,18px);
   font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .kc__or i{flex:1;height:1px;background:var(--line)}
-.kcustom{position:relative;overflow:hidden;width:100%;margin-top:clamp(12px,1.6vw,20px);
+.kcustom{position:relative;overflow:hidden;width:100%;margin-top:clamp(10px,1.2vw,16px);
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-  gap:clamp(18px,2.2vw,34px);padding:clamp(16px,1.8vw,24px) clamp(18px,2.2vw,32px);
+  gap:clamp(16px,1.9vw,28px);padding:clamp(13px,1.4vw,18px) clamp(16px,1.9vw,26px);
   border:0;border-radius:var(--r);cursor:pointer;text-align:left;color:#fff;
   background:#050507;
   box-shadow:0 0 0 7px rgba(9,9,11,.045), 0 40px 90px -44px rgba(0,0,0,1);
@@ -675,7 +682,7 @@ body.on-light .burger i{background:var(--ink)}
 .kcustom .kc__k{align-self:start;justify-self:start;
   font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
   white-space:nowrap;color:#fff}
-.kcustom .kc__t{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:400;
+.kcustom .kc__t{font-size:clamp(1rem,1.35vw,1.2rem);font-weight:400;
   letter-spacing:-.04em;line-height:1.12;color:rgba(255,255,255,.6)}
 .kcustom .kc__t b{font-weight:400;color:#fff}
 .kcustom .kc__s{font-size:clamp(.82rem,1vw,.95rem);color:rgba(255,255,255,.45)}
@@ -706,7 +713,7 @@ body.on-light .burger i{background:var(--ink)}
 /* ═══════════════════════════════════════════════════════════
    14 · CASES
    ═══════════════════════════════════════════════════════════ */
-.cases{margin-top:clamp(32px,4.4vw,62px)}
+.cases{}
 .case{position:sticky;margin-bottom:var(--gut);will-change:transform,filter}
 .case__c{border-radius:var(--r);overflow:hidden;background:var(--paper);
   box-shadow:0 -24px 70px -38px rgba(0,0,0,.55),inset 0 0 0 1px var(--line)}
@@ -739,7 +746,7 @@ body.on-light .burger i{background:var(--ink)}
    ═══════════════════════════════════════════════════════════ */
 @keyframes owSpark{0%{transform:translateY(-6%);opacity:0}
   12%{opacity:1}88%{opacity:1}100%{transform:translateY(106%);opacity:0}}
-.ow{margin-top:clamp(16px,2.2vw,30px)}
+.ow{}
 
 .ow__board{position:relative;margin-top:clamp(16px,2vw,26px);
   display:grid;grid-template-columns:1fr 128px 1fr;align-items:stretch;
@@ -783,12 +790,15 @@ body.on-light .burger i{background:var(--ink)}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 26px -8px rgba(61,220,151,.6)}
 .ow__every{margin:clamp(16px,2vw,24px) 0 0;text-align:center;font-size:11px;
   letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.4)}
-.ow__chips{margin-top:clamp(10px,1.2vw,16px);display:flex;flex-wrap:wrap;gap:5px;
-  justify-content:center;
-  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
-          mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.ow__chip{padding:4px 11px;border-radius:999px;font-size:11px;letter-spacing:.01em;
-  color:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px var(--wline)}
+/* the roles run past instead of stacking up and fading out */
+@keyframes owRoll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.ow__chips{margin-top:clamp(10px,1.2vw,16px);overflow:hidden}
+.ow__track{display:flex;width:max-content;gap:6px;animation:owRoll 42s linear infinite}
+.ow__chips:hover .ow__track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ow__track{animation:none}}
+.ow__chip{flex:none;white-space:nowrap;padding:5px 12px;border-radius:999px;
+  font-size:11.5px;letter-spacing:.01em;color:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 1px var(--wline)}
 .ow__foot{margin:clamp(14px,1.8vw,22px) 0 0;text-align:center;font-size:12.5px;
   color:rgba(255,255,255,.5)}
 .ow__foot b{font-weight:600;color:rgba(255,255,255,.8)}
@@ -806,7 +816,7 @@ body.on-light .burger i{background:var(--ink)}
 /* ═══════════════════════════════════════════════════════════
    17 · REACH
    ═══════════════════════════════════════════════════════════ */
-.reach{margin-top:clamp(32px,4.4vw,62px);overflow:hidden;cursor:grab;
+.reach{overflow:hidden;cursor:grab;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -1012,7 +1022,7 @@ body.on-light .burger i{background:var(--ink)}
 
       <div class="pc pc--r pc--b" data-hl="seats">
         <span class="pc__n">02</span>
-        <p>Every specialist is paired with their own AI agent.</p>
+        <p>Three specialists and five AI agents, working as one team.</p>
       </div>
 
       <div class="podviz">
@@ -1032,8 +1042,9 @@ body.on-light .burger i{background:var(--ink)}
               <circle cx="300" cy="205" r="44" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
               <circle id="vRing" cx="300" cy="205" r="54" fill="none" stroke="rgba(255,255,255,.14)"
                       stroke-width="1" stroke-dasharray="3 7"/>
-              <text class="vhub-t" x="300" y="211" text-anchor="middle">POD</text>
-              <text class="vhub-s" x="300" y="217" text-anchor="middle" id="vHubN"></text>
+              <text class="vhub-t" x="300" y="199" text-anchor="middle">POD</text>
+              <text class="vhub-s" x="300" y="213" text-anchor="middle" id="vHubN"></text>
+              <text class="vhub-s" x="300" y="225" text-anchor="middle" id="vHubN2"></text>
             </g>
           </svg>
                   </div>
@@ -1041,7 +1052,7 @@ body.on-light .burger i{background:var(--ink)}
 
       <div class="pc pc--l pc--c" data-hl="fde">
         <span class="pc__n">03</span>
-        <p>The FDE works alongside your team — a collaboration seat, not a paired one.</p>
+        <p>The FDE works alongside your team, inside the pod.</p>
       </div>
 
       <div class="pc pc--r pc--d" data-hl="ai">
@@ -1098,8 +1109,8 @@ body.on-light .burger i{background:var(--ink)}
           <g id="swRp"></g>
           <rect x="200" y="28" width="120" height="44" rx="22" class="sw__box"/>
           <text x="260" y="56" class="sw__t" text-anchor="middle">You</text>
-          <rect x="20" y="150" width="480" height="124" rx="26" class="sw__pod"/>
-          <text x="44" y="174" class="sw__pk">POD</text>
+          <rect x="-4" y="152" width="528" height="118" rx="26" class="sw__pod"/>
+          <text x="22" y="174" class="sw__pk">POD</text>
           <g id="swRn"></g>
           <rect x="166" y="318" width="188" height="44" rx="22" fill="url(#gOut)"/>
           <text x="260" y="346" class="sw__t" text-anchor="middle">An outcome</text>
@@ -1118,8 +1129,8 @@ body.on-light .burger i{background:var(--ink)}
     <div class="shead">
       <div><h2 class="d2" data-split>Start here</h2>
       </div>
-      <p class="lede r r2">Select your pod, or ask for a custom one. The ten below
-        are sized and ready — anything else, we shape around it.</p>
+      <p class="lede r r2">Five pods, each a forward-deployed team with the Truminds AI
+        Skill Library built in. Anything else, we shape around your outcome.</p>
     </div>
 
     <div class="chooser r">
@@ -1128,18 +1139,17 @@ body.on-light .burger i{background:var(--ink)}
         <p class="ch__kicker" id="chKick"></p>
         <h3 class="ch__q" id="chQ"></h3>
         <p class="ch__short" id="chShort"></p>
-        <p class="ch__out" id="chOut"></p>
-        <div class="ch__seats" id="chSeats"></div>
-        <div class="ch__dels"><h4>You receive</h4><ul id="chDels"></ul></div>
+        <div class="ch__dels" id="chDels"></div>
+        <p class="ch__lib" id="chLib"></p>
         <button class="btn ch__cta" type="button" id="chGo">
           <span class="btn__t"><s>Start with this pod</s><s aria-hidden="true">Start with this pod</s></span>
           <span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
       </div>
 
-      <!-- the ten -->
+      <!-- the five -->
       <div class="ch__list" id="chList" role="listbox"
-           aria-label="Choose the outcome closest to yours"></div>
+           aria-label="Choose a pod"></div>
     </div>
 
     <div class="kc__or" aria-hidden="true"><i></i><span>or</span><i></i></div>
@@ -1155,7 +1165,7 @@ body.on-light .burger i{background:var(--ink)}
       </span>
       <span class="kc__m">
         <span class="kc__k">Custom pod</span>
-        <span class="kc__t">None of the ten? <b>Describe the outcome and we will
+        <span class="kc__t">None of the five? <b>Describe the outcome and we will
           shape a pod around it.</b></span>
         <span class="kc__s">Roles, AI agents and gates, set to your situation.</span>
       </span>
@@ -1222,8 +1232,8 @@ body.on-light .burger i{background:var(--ink)}
     <div class="shead">
       <div><h2 class="d2" data-split>Case studies</h2>
       </div>
-      <p class="lede r r2">Three outcomes, each bought as a POD kit from the configurator above.
-        Every number below is counted, not estimated.</p>
+      <p class="lede r r2">Two outcomes, each delivered by one of the pods above. The same
+        pod shape in both: three specialists and five AI agents, one thread of delivery.</p>
     </div>
     <div class="cases" id="cases"></div>
   </div>
@@ -1356,108 +1366,64 @@ function splitWords(node){
 /* ═══════════════════════════════════════════════════════════
    DATA
    ═══════════════════════════════════════════════════════════ */
-const KITS=[
- {no:'01',n:'Application Modernization',cat:'Build & modernize',
-  short:'Modernize legacy applications into scalable, maintainable platforms.',
-  out:'Agreed application components modernized, tested and transitioned to the target architecture.',
-  dels:['Application and technical-debt assessment','Target architecture and modernization roadmap','Modernized application modules and APIs','Database migration scripts and plans','Automated regression and integration tests'],
-  pairs:[
-  ['Modernization','Modernization Architect','Owns modernization direction, target architecture, migration strategy and trade-offs.','AI Application Assessment Agent','Scans repositories and dependencies, maps components, identifies obsolete patterns and drafts modernization options.'],
-  ['Backend','Backend Engineer','Owns service boundaries, business logic correctness, API design and code approval.','AI Backend Refactoring Agent','Proposes refactoring, generates bounded service changes, API migrations and unit tests.'],
-  ['Frontend','Frontend Engineer','Owns frontend architecture, user experience continuity and implementation standards.','AI Frontend Modernization Agent','Identifies legacy UI patterns, drafts component migrations and generates updated frontend code.'],
-  ['Database','Database Engineer','Owns data architecture, migration integrity, consistency and rollback decisions.','AI Data Migration Agent','Analyses schemas, drafts migration scripts and prepares data comparison checks.'],
-  ['QA','QA Engineer','Owns regression strategy, risk coverage, functional acceptance and release recommendation.','AI Regression Testing Agent','Generates regression scenarios, executes approved suites and compares expected behaviour.'],
-  ['DevOps','DevOps Engineer','Owns target infrastructure, deployment safety, observability and production readiness.','AI Migration & Deployment Agent','Drafts infrastructure code, migration automation, pipeline changes and deployment checklists.']]},
- {no:'02',n:'Digital Product Build',cat:'Build & modernize',
-  short:'Design, build and launch a production-ready digital product.',
-  out:'A tested, deployable product or agreed product increment accepted against defined requirements.',
-  dels:['Approved product backlog and acceptance criteria','Solution architecture, API contracts and data design','Working web or mobile application','Backend services, APIs and integrations','Automated unit, integration and regression tests'],
-  pairs:[
-  ['Product','Product Manager / Business Analyst','Sets product direction, understands customer value, prioritizes the backlog and approves requirements.','AI Product Analyst','Analyses briefs, drafts user stories and acceptance criteria, identifies gaps and prepares backlog options.'],
-  ['Architecture','Solution Architect','Owns architecture, technology choices, integration boundaries and technical trade-offs.','AI Architect Agent','Researches patterns, drafts architecture options, API contracts, data models and technical documentation.'],
-  ['Full-stack','Full-stack Engineer','Owns implementation approach, code quality, engineering standards and merge decisions.','AI Full-stack Engineer','Generates frontend and backend code, API implementations, unit tests and pull-request drafts.'],
-  ['QA','QA Engineer','Owns test strategy, risk assessment, defect acceptance and release quality recommendation.','AI Quality Engineer','Creates test scenarios, automation scripts, test data and regression analysis.'],
-  ['DevOps','DevOps Engineer','Owns infrastructure, deployment strategy, security configuration and production readiness.','AI DevOps Engineer','Drafts CI/CD configurations, deployment scripts, infrastructure definitions and monitoring setup.']]},
- {no:'03',n:'AI-Driven Platform Development',cat:'AI & data',
-  short:'Build enterprise AI applications, copilots and agentic workflows.',
-  out:'A production-ready AI application or workflow that meets agreed business, quality, safety and operational thresholds.',
-  dels:['AI use-case and solution architecture','LLM / model and tool integrations','Working assistant, RAG solution or agent workflow','Knowledge ingestion and retrieval pipelines','Evaluation datasets and quality report'],
-  pairs:[
-  ['Product','AI Product Manager / BA','Defines the business use case, process boundaries, value hypothesis and acceptance criteria.','AI Use Case Analyst','Maps workflows, identifies automation candidates and drafts AI requirements and scenarios.'],
-  ['Architecture','AI Solution Architect','Owns agent topology, model selection, security boundaries and system design decisions.','AI Agent Architect','Drafts orchestration patterns, tool boundaries, architecture diagrams and design alternatives.'],
-  ['ML','AI / ML Engineer','Owns model integration, prompt strategy, agent behaviour and implementation quality.','AI Agent Development Agent','Generates prompts, structured outputs, agent workflows, tool integrations and test scaffolding.'],
-  ['Data / RAG','Data / RAG Engineer','Owns knowledge architecture, access control, retrieval quality and data freshness.','AI Knowledge Engineering Agent','Builds ingestion, chunking, indexing, retrieval and synchronization workflows.'],
-  ['Integration','Backend / Integration Engineer','Owns enterprise API integration, transaction safety and authorization.','AI Integration Agent','Drafts API connectors, tool interfaces, schemas and integration code.'],
-  ['Evaluation','AI Evaluation Engineer','Owns evaluation methodology, risk thresholds, safety validation and release recommendation.','AI Evaluation Agent','Creates datasets, runs evaluations, scores outputs and surfaces failure patterns.']]},
- {no:'04',n:'QE & Automation',cat:'Quality & devices',
-  short:'Increase test coverage and release confidence with AI-assisted quality engineering.',
-  out:'A reusable quality engineering capability integrated into the delivery lifecycle.',
-  dels:['QA strategy and automation roadmap','Test architecture and automation framework','UI, API and mobile test suites as scoped','Performance test scripts and reports','CI/CD quality gates'],
-  pairs:[
-  ['QA strategy','QA Architect','Sets quality strategy, risk model, test levels and coverage priorities.','AI Test Strategy Agent','Analyses requirements, drafts test strategies, coverage maps and scenarios.'],
-  ['Automation','QA Automation Engineer','Owns automation architecture, framework choices, maintainability and code review.','AI Test Automation Agent','Generates UI, API and mobile automation scripts and maintenance suggestions.'],
-  ['Functional QA','Functional QA Engineer','Owns business validation, exploratory testing and defect acceptance.','AI Functional Testing Agent','Drafts test cases, prepares test data and executes repeatable checks.'],
-  ['Performance','Performance Engineer','Owns workload models, performance targets and bottleneck decisions.','AI Performance Testing Agent','Creates load scenarios, processes test results and identifies anomalies.'],
-  ['Security','Security Test Engineer','Owns security testing scope, vulnerability assessment and remediation validation.','AI Security Testing Agent','Assists with security test cases, scan interpretation and verification evidence.']]},
- {no:'05',n:'Firmware & Device Validation',cat:'Quality & devices',
-  short:'Develop, integrate and validate firmware and connected devices.',
-  out:'Firmware and device capabilities validated against agreed functional, compatibility and reliability requirements.',
-  dels:['Firmware design and implementation','Embedded software components','Protocol integration and test evidence','Automated firmware regression suite','Device interoperability and compatibility reports'],
-  pairs:[
-  ['Embedded','Embedded / Firmware Architect','Owns embedded architecture, hardware constraints, interfaces and design trade-offs.','AI Embedded Architecture Agent','Analyses firmware structure, hardware interfaces, dependencies and architecture options.'],
-  ['Firmware','Firmware Engineer','Owns firmware implementation, debugging decisions and code quality.','AI Firmware Development Agent','Drafts C/C++ changes, unit tests, debugging hypotheses and code documentation.'],
-  ['Protocol','Protocol Engineer','Owns protocol interpretation, interoperability decisions and implementation correctness.','AI Protocol Analysis Agent','Analyses specifications, drafts message flows and creates protocol test scenarios.'],
-  ['Validation','Device Validation Engineer','Owns device test strategy, lab setup, acceptance criteria and release recommendation.','AI Device Validation Agent','Generates device test cases, procedures and validation summaries.'],
-  ['Automation','Test Automation Engineer','Owns hardware test framework, lab automation reliability and execution standards.','AI Device Automation Agent','Drafts automation scripts, parses device logs and summarizes test failures.']]},
- {no:'06',n:'Telemetry & Data at Scale',cat:'AI & data',
-  short:'Build reliable data pipelines, streaming telemetry and analytics platforms.',
-  out:'A reliable data platform meeting agreed throughput, freshness, quality and availability targets.',
-  dels:['Data platform and pipeline architecture','Batch and streaming ingestion pipelines','Kafka / MQTT integration where needed','Data lake, warehouse or lakehouse components','Transformation and data quality rules'],
-  pairs:[
-  ['Data architecture','Data Architect','Owns data strategy, platform architecture, models and technology decisions.','AI Data Architecture Agent','Drafts architecture options, data models, storage and pipeline designs.'],
-  ['Data','Data Engineer','Owns ingestion, transformation logic, integrity and maintainability.','AI Data Engineering Agent','Generates ETL/ELT code, SQL transformations and data processing logic.'],
-  ['Streaming','Streaming Engineer','Owns event architecture, ordering, throughput and delivery semantics.','AI Streaming Agent','Drafts Kafka/MQTT consumers, event transformations and streaming workflows.'],
-  ['Data quality','Data Quality Engineer','Owns quality standards, validation rules and data acceptance.','AI Data Quality Agent','Generates validation rules, detects anomalies and identifies inconsistent records.'],
-  ['Analytics','Analytics Engineer','Owns business definitions, analytical models and dashboard correctness.','AI Analytics Agent','Drafts SQL models, queries, dashboard layouts and analytical summaries.'],
-  ['DataOps','DataOps Engineer','Owns pipeline observability, recovery strategy and production operations.','AI DataOps Agent','Monitors pipeline signals, summarizes failures and proposes optimization options.']]},
- {no:'07',n:'UX Discovery & Design',cat:'Build & modernize',
-  short:'Translate user needs into intuitive, accessible digital experiences.',
-  out:'A validated user experience with approved designs and implementation-ready specifications.',
-  dels:['User research and insight report','Personas and customer journey maps','Information architecture and wireframes','High-fidelity interface designs','Clickable prototype'],
-  pairs:[
-  ['Research','UX Researcher','Sets research objectives, validates insights and identifies real user needs.','AI UX Research Agent','Synthesizes interview notes, feedback and behavioural data into research themes.'],
-  ['Design','Product / UI Designer','Owns interaction patterns, visual decisions and design system approval.','AI UI Design Agent','Generates layout options, wireframes, screen concepts and visual alternatives.'],
-  ['Content','UX Writer','Owns language, tone, accessibility and content decisions.','AI UX Content Agent','Drafts microcopy, onboarding content, help text and validation messages.'],
-  ['Prototyping','Frontend Prototyping Engineer','Owns technical feasibility, component structure and prototype quality.','AI Prototype Builder','Converts approved designs into interactive prototypes and reusable component drafts.']]},
- {no:'08',n:'Sustenance & Support',cat:'Cloud & operate',
-  short:'Maintain, support and continuously improve business-critical software.',
-  out:'A continuously maintained product operating within agreed service levels and improvement priorities.',
-  dels:['Application health and monitoring dashboards','Incident triage and resolution records','Root cause analysis reports','Bug fixes and maintenance releases','Performance and database optimization'],
-  pairs:[
-  ['Service','Service Owner / Technical Lead','Owns service priorities, commitments, escalations and customer accountability.','AI Service Operations Agent','Consolidates health signals, summarizes service trends and drafts prioritization reports.'],
-  ['Support','L2 / L3 Support Engineer','Owns investigation, troubleshooting decisions and resolution approval.','AI Incident Triage Agent','Classifies tickets, correlates logs and suggests probable causes and next checks.'],
-  ['Engineering','Software Engineer','Owns bug fixes, code changes, regression risk and merge approval.','AI Code Remediation Agent','Analyses defects, drafts fixes and generates unit tests.'],
-  ['QA','QA Engineer','Owns validation strategy, defect closure and release recommendation.','AI Regression Testing Agent','Generates regression checks and validates approved fixes.'],
-  ['SRE','SRE / Release Engineer','Owns reliability, deployment decisions, rollback approval and operations readiness.','AI Release & Observability Agent','Summarizes monitoring signals and drafts release plans and operational reports.']]},
- {no:'09',n:'Cloud & DevOps Enablement',cat:'Cloud & operate',
-  short:'Automate cloud infrastructure, engineering platforms and software delivery.',
-  out:'A secure, repeatable cloud and delivery platform with measurable operational improvements.',
-  dels:['Cloud architecture and migration roadmap','Infrastructure as Code modules','CI/CD and GitOps workflows','Kubernetes and container configurations','Environment provisioning automation'],
-  pairs:[
-  ['Cloud','Cloud Architect','Owns cloud strategy, architecture, security posture and platform trade-offs.','AI Cloud Architecture Agent','Drafts cloud patterns, migration plans and infrastructure recommendations.'],
-  ['Platform','Platform Engineer','Owns platform architecture, developer experience and infrastructure standards.','AI Platform Engineering Agent','Generates Terraform, Kubernetes and platform automation drafts.'],
-  ['DevOps','DevOps Engineer','Owns CI/CD design, deployment strategy and release safety.','AI DevOps Agent','Drafts build pipelines, deployment workflows and automation scripts.'],
-  ['SRE','SRE Engineer','Owns reliability engineering, SLOs and operational readiness.','AI Observability Agent','Analyses logs, metrics and traces and drafts alerts and incident summaries.'],
-  ['Security','Cloud Security / FinOps Engineer','Owns security controls, financial guardrails and cost decisions.','AI Cloud Optimization Agent','Surfaces misconfigurations, resource patterns and cost optimization options.']]},
- {no:'10',n:'Discovery Sprint',cat:'Build & modernize',
-  short:'Turn an idea or challenge into a validated, execution-ready blueprint.',
-  out:'An approved solution blueprint, prioritized backlog and clear next-step POD configuration.',
-  dels:['Business problem and outcome statement','Functional and non-functional requirements','Prioritized backlog and acceptance criteria','Solution architecture and technology options','User journeys or prototype concepts'],
-  pairs:[
-  ['Product','Product Manager / Business Analyst','Understands business objectives, prioritizes value and approves scope.','AI Product Analyst','Analyses documents, drafts user stories and acceptance criteria, and finds requirement gaps.'],
-  ['Architecture','Solution Architect','Sets technical direction, evaluates alternatives and approves architecture.','AI Solution Architect','Researches patterns, drafts diagrams and compares solution options.'],
-  ['Research','UX Researcher / Designer','Understands user needs and approves journey and experience decisions.','AI UX Research Agent','Synthesizes research, creates persona and journey drafts and wireframe concepts.'],
-  ['Delivery','Delivery Lead','Owns delivery feasibility, commitments, risks and planning decisions.','AI Estimation & Planning Agent','Generates WBS, identifies dependencies and prepares estimate and schedule drafts.']]}];
+const PODS=[
+ {no:'01',n:'Enterprise Application Modernization',
+  d:'A forward-deployed engineering team supported by reusable AI engineering skills.',
+  team:['FDE Lead','FDE Solution Architect','AI Modernization Engineer',
+        'AI Application Engineer','AI Platform Engineer','QA Engineer'],
+  skills:'Assessment, architecture, code modernization, development, deployment and validation.',
+  solves:['Legacy applications on outdated technologies and frameworks.',
+          'Monolithic architectures that are hard to scale and maintain.',
+          'High technical debt and rising maintenance costs.',
+          'Slow development and release cycles.',
+          'Migrations to cloud platforms.',
+          'Integrating legacy applications with modern enterprise systems.']},
+ {no:'02',n:'Enterprise AI Engineering',
+  d:'A forward-deployed engineering team that builds and integrates enterprise AI solutions.',
+  team:['FDE Lead','FDE Solution Architect','AI Engineer','AI Application Engineer',
+        'AI Data Engineer','AI Evaluation Engineer','AI Platform & MLOps Engineer'],
+  skills:'AI solution design, knowledge retrieval, model integration, application development, evaluation and deployment.',
+  solves:['Concerns around AI accuracy, security, scalability and governance.',
+          'Integrating LLMs with enterprise applications and data.',
+          'Existing applications lacking intelligent capabilities.',
+          'Manual retrieval and repetitive knowledge-intensive tasks.',
+          'Enterprise knowledge scattered across documents and systems.',
+          'AI proof-of-concepts that never reach production.']},
+ {no:'03',n:'Embedding Agentic Workflow',
+  d:'A forward-deployed engineering team that embeds AI agents into enterprise workflows.',
+  team:['FDE Lead','FDE Solution Architect','Agentic AI Engineer','AI Application Engineer',
+        'AI Data Engineer','Workflow Automation Engineer','AI Evaluation Engineer'],
+  skills:'Workflow discovery, process analysis, agent development, system integration, approval handling and validation.',
+  solves:['Repetitive processes that still take significant manual effort.',
+          'People coordinating tasks across disconnected applications.',
+          'Workflows with multiple steps, approvals and handoffs.',
+          'Manual document processing, extraction and validation.',
+          'Limited integration between systems and business workflows.',
+          'No visibility or control over automated processes.']},
+ {no:'04',n:'Digital Twin Workflow',
+  d:'A forward-deployed engineering team that builds digital representations of physical assets and operations.',
+  team:['FDE Lead','Digital Twin Solution Architect','IoT & Edge AI Engineer','AI/ML Engineer',
+        'AI Data Engineer','AI Application Engineer','AI Platform Engineer','QA / Validation Engineer'],
+  skills:'Asset modelling, IoT integration, telemetry processing, anomaly detection, simulation and data validation.',
+  solves:['No unified visibility into physical assets and operations.',
+          'Device and sensor data spread across multiple systems.',
+          'Equipment issues and anomalies found too late.',
+          'Little ability to simulate real operating conditions.',
+          'Reactive maintenance and poor asset utilization.',
+          'Physical infrastructure disconnected from digital monitoring.']},
+ {no:'05',n:'QA Agentic Workflow',
+  d:'A forward-deployed engineering team that uses AI agents to plan, generate, execute and improve testing.',
+  team:['FDE Lead','QA Solution Architect','Agentic AI Engineer','AI Test Automation Engineer',
+        'AI Evaluation Engineer','Performance Engineer','AI Platform Engineer'],
+  skills:'Requirement analysis, test case generation, UI/API automation, regression testing, defect analysis and release validation.',
+  solves:['Manual testing slowing down releases.',
+          'High effort creating and maintaining test cases.',
+          'Insufficient automated coverage across applications.',
+          'Time-consuming regression after every release.',
+          'Defects found late, in production.',
+          'Testing across web, mobile, API and many environments.',
+          'Validating AI applications for accuracy and safety.']}
+];
 
 const CASES=[
  {name:'TruSales',t:'A CRM built from scratch, agent-first',
@@ -1465,10 +1431,8 @@ const CASES=[
   n:[['17 wks','start to platform'],['5,239','tests passing'],['~160K','lines of code']]},
  {name:'TruIAM',t:'Three identity services rebuilt, nothing downstream changed',
   p:'Every endpoint kept its exact request and response, so the front end needed no work at all.',
-  n:[['0','production incidents'],['99','endpoints checked'],['9.5 hrs','to stand up the method']]},
- {name:'Background verification',t:'Measuring whether AI was actually helping',
-  p:'AI was already in daily use across regulated markets, with no evidence either way. We found the evidence.',
-  n:[['222','defects traced'],['26','agents proven'],['6.5–22x','modelled return']]}];
+  n:[['0','production incidents'],['99','endpoints checked'],['9.5 hrs','to stand up the method']]}
+];
 /* the disciplines the catalogue actually staffs, paired seat for paired seat */
 const ROLES=['Architecture','Product','Full-stack','Backend','Frontend','Database','QA',
   'Test automation','Performance','Security','DevOps','Platform','Cloud','SRE','Data',
@@ -1476,8 +1440,26 @@ const ROLES=['Architecture','Product','Full-stack','Backend','Frontend','Databas
   'Design','Support'];
 const DOMAINS=['Enterprise networking','Telecom','Embedded','IoT','Digital','Identity','Fintech',
   'Media','Any new domain'];
+/* the full titles do not fit six-across; the panel carries them in full */
+const shortRole = r => r
+  .replace('FDE Solution Architect','FDE Architect')
+  .replace('Digital Twin Solution Architect','Digital Twin Arch')
+  .replace('QA Solution Architect','QA Architect')
+  .replace('AI Platform & MLOps Engineer','AI Platform / MLOps')
+  .replace('Workflow Automation Engineer','Workflow Automation')
+  .replace('AI Test Automation Engineer','AI Test Automation')
+  .replace('QA / Validation Engineer','QA / Validation')
+  .replace('IoT & Edge AI Engineer','IoT & Edge AI')
+  .replace(/\s+Engineer$/,'');
+/* two balanced lines, so a seven-across row still reads */
+const wrapRole = r => {
+  const w=r.split(' ');
+  if(w.length<2) return [r,''];
+  if(w.length===2) return [w[0],w[1]];
+  return [w.slice(0,w.length-1).join(' '), w[w.length-1]];
+};
 const CONTACT='https://www.truminds.com/en/contactUs';
-const TICKER=['10 POD kits','1 specialist + 1 AI agent','Every SDLC phase',
+const TICKER=['5 AI Pods','Forward deployed engineering','Truminds AI Skill Library',
   'Greenfield and brownfield','Humans approve every real change','AI never merges',
   'Human accountability for outcomes','Buy an outcome'];
 
@@ -1784,41 +1766,47 @@ function ART(i){
 }
 
 function POD(i){
-  /* the pod that delivered it — one specialist + one AI agent per seat,
-     taken from the catalogue kit each case was bought as */
-  const A='#344da1', INK='rgba(9,9,11,.78)', L='rgba(9,9,11,.12)';
+  /* the same roster the pod diagram shows: three people, five agents */
+  const A='#344da1', INK='rgba(9,9,11,.78)', L='rgba(9,9,11,.12)', G='#1f9d63';
   const F='font-family="Helvetica,Arial"';
-  const pairs = KITS[[1,0,9][i]].pairs;
-  const n=pairs.length, step=520/n;
+  const items = [['FDE',0],['QA',0],
+                 ['AI Full-stack Agent',1],['AI DevOps Agent',1]];
+  const rest = 8 - items.length;
+  const step  = 520/items.length;
 
   let s=`<text x="4" y="12" ${F} font-size="11" font-weight="bold" letter-spacing="2"
       fill="${A}">THE POD</text>
     <rect x="0" y="26" width="520" height="118" rx="22" fill="#fff"
       stroke="rgba(52,77,161,.3)" stroke-width="1.5"/>`;
 
-  pairs.forEach((pr,j)=>{
-    const cx=step*(j+.5), hx=cx-13, ax=cx+16, cy=72;
-    s+=`<path d="M${hx+14} ${cy} H${ax-9}" stroke="${L}" stroke-width="1"/>
-      <circle cx="${hx}" cy="${cy}" r="14" fill="#fff" stroke="${L}" stroke-width="1.5"/>
-      <g transform="translate(${hx} ${cy})" fill="${INK}">
-        <circle cx="0" cy="-3.6" r="3.2"/>
-        <path d="M-5.9 6c0-3.4 2.6-5.7 5.9-5.7s5.9 2.3 5.9 5.7z"/></g>
-      <circle cx="${ax}" cy="${cy}" r="11" fill="#fff"
-        stroke="rgba(9,9,11,.18)" stroke-width="1.2"/>
-      <g transform="translate(${ax} ${cy+2.3}) scale(.55)" fill="none"
-         stroke="rgba(9,9,11,.6)" stroke-width="2.6" stroke-linecap="round">
-        <path d="M0 -8.4 V-11.6"/>
-        <circle cx="0" cy="-13" r="1.9" fill="rgba(9,9,11,.6)" stroke="none"/>
-        <rect x="-8.6" y="-8.4" width="17.2" height="14.4" rx="4.4"/>
-        <circle cx="-3.4" cy="-1.4" r="1.9" fill="rgba(9,9,11,.6)" stroke="none"/>
-        <circle cx="3.4" cy="-1.4" r="1.9" fill="rgba(9,9,11,.6)" stroke="none"/>
-        <path d="M-11.4 -2.2 H-8.6 M8.6 -2.2 H11.4"/>
-      </g>
-      <text x="${cx}" y="${cy+36}" ${F} font-size="10.5" text-anchor="middle"
-        fill="rgba(9,9,11,.5)">${pr[0]}</text>`;
+  items.forEach(([role,isAI],j)=>{
+    const cx=step*(j+.5), cy=64, ai=!!isAI;
+    if(ai){
+      s+=`<circle cx="${cx}" cy="${cy}" r="15" fill="#eef7f2"
+          stroke="rgba(31,157,99,.55)" stroke-width="1.4"/>
+        <g transform="translate(${cx} ${cy+1.6}) scale(.66)" fill="none" stroke="${G}"
+           stroke-width="2.2" stroke-linecap="round">
+          <path d="M0 -8.4 V-11.6"/>
+          <circle cx="0" cy="-13" r="1.9" fill="${G}" stroke="none"/>
+          <rect x="-8.6" y="-8.4" width="17.2" height="14.4" rx="4.4"/>
+          <circle cx="-3.4" cy="-1.4" r="1.9" fill="${G}" stroke="none"/>
+          <circle cx="3.4" cy="-1.4" r="1.9" fill="${G}" stroke="none"/>
+          <path d="M-11.4 -2.2 H-8.6 M8.6 -2.2 H11.4"/>
+        </g>`;
+    }else{
+      s+=`<circle cx="${cx}" cy="${cy}" r="15" fill="#fff" stroke="${L}" stroke-width="1.5"/>
+        <g transform="translate(${cx} ${cy})" fill="${INK}">
+          <circle cx="0" cy="-3.8" r="3.4"/>
+          <path d="M-6.3 6.4c0-3.6 2.8-6.1 6.3-6.1s6.3 2.5 6.3 6.1z"/></g>`;
+    }
+    wrapRole(role).forEach((txt,n)=>{
+      if(!txt) return;
+      s+=`<text x="${cx}" y="${cy+30+n*12}" ${F} font-size="10" text-anchor="middle"
+          fill="${ai?'rgba(31,157,99,.95)':'rgba(9,9,11,.52)'}">${txt}</text>`;
+    });
   });
-  s+=`<text x="260" y="131" ${F} font-size="10" text-anchor="middle"
-      fill="rgba(9,9,11,.38)">each seat = 1 specialist + 1 AI agent</text>`;
+  s+=`<text x="260" y="132" ${F} font-size="10" text-anchor="middle"
+      fill="rgba(9,9,11,.38)">+ ${rest} more · Truminds AI Skill Library</text>`;
   return s;
 }
 
@@ -1826,12 +1814,12 @@ function POD(i){
    THE POD DIAGRAM — renders one kit as an orbiting pod.
    ═══════════════════════════════════════════════════════════ */
 const Cfg = (function(){
-  const hubN=$('#vHubN');
+  const hubN=$('#vHubN'), hubN2=$('#vHubN2');
   const gLines=$('#vLines'), gPulse=$('#vPulse'), gNodes=$('#vNodes'),
         gLab=$('#vLabels'), vizBox=$('#viz');
   if(!gNodes) return { render(){} };
   const NS='http://www.w3.org/2000/svg';
-  const CX=300, CY=205, R_T=108, R_A=172, MAXT=6, MAXA=6;
+  const CX=300, CY=205, R_T=118, R_A=172, MAXT=6, MAXA=6;
   const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
   let nodes=[], dirty=false, pulses=[];
 
@@ -1945,46 +1933,61 @@ const Cfg = (function(){
      redrawn by whatever kit the chooser was hovering, three sections away.
      Each spoke carries one augmented seat: the specialist and the AI agent
      side by side, same size, with both names written out — no hover needed. */
-  function render(src){
-    const k = typeof src==='number' ? KITS[src] : src;
-    const P=k.pairs, N=P.length;
-    if(hubN) hubN.textContent='';
+  /* One pod, six specialists, one AI SDLC Agent working across all of them.
+     The agent rides an orbit around the pod rather than wiring into each
+     seat — six dashed spokes through the middle were unreadable. */
+  /* three people and five agents.  0 = person, 1 = AI agent. */
+  const ROSTER=[
+    ['FDE','1 FTE',0],
+    ['DevOps','0.5 FTE',0],
+    ['QA','0.5 FTE',0],
+    ['AI Full-stack Agent','1',1],
+    ['AI DevOps Agent','1',1],
+    ['AI Developer','1',1],
+    ['AI Tester Agent','1',1],
+    ['AI Automation Agent','1',1]
+  ];
+  const TOTAL='2 FTE', TOTAL2='5 AGENTS';
+
+  function render(){
+    const N=ROSTER.length;
+    if(hubN) hubN.textContent=TOTAL;
+    if(hubN2) hubN2.textContent=TOTAL2;
     gLab.innerHTML='';
-    nodes.forEach((n,idx)=>{
-      const human = idx<MAXT, j = human?idx:idx-MAXT;
-      if(j>=N){ n.to=0; n.ts=.3; n.tx=CX; n.ty=CY; n.ox=CX; n.oy=CY; return; }
-      const a=-Math.PI/2+(j/N)*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
-      /* the specialist sits on the inner ring, their agent directly outside —
-         so every spoke reads hub -> person -> bot, the same way round */
-      const R = human?R_T:R_A;
-      n.tx=CX+c*R; n.ty=CY+sn*R*0.86;
-      n.ox = human ? CX : CX+c*R_T;
-      n.oy = human ? CY : CY+sn*R_T*0.86;
-      n.to=1; n.ts=1;
-      n.name = human ? P[j][1] : P[j][3];
-      if(human){
-        /* the specialist's role sits with the specialist, not out by the bot */
-        n.txt.textContent=P[j][0];
-        n.txt.setAttribute('x',0);
-        n.txt.setAttribute('y', sn<0 ? 27 : -21);
-      } else {
-        /* one label for the pair.  Writing both names out repeated the same
-           word twice ("DevOps Engineer / AI DevOps Engineer") — the two icons
-           already say which is which, and the panel lists the full names. */
-        const lx=CX+c*(R_A+30), ly=CY+sn*(R_A+30)*0.86;
+    let h=0, g=0;                     /* people fill the team nodes, agents the ai ones */
+    const used=new Set();
+    ROSTER.forEach((row,i)=>{
+      const [role,fte,isAI]=row;
+      const idx = isAI ? MAXT+(g++) : (h++);
+      if(isAI ? g>MAXA : h>MAXT) return;
+      used.add(idx);
+      const n=nodes[idx];
+      const a=-Math.PI/2+(i/N)*Math.PI*2, c=Math.cos(a), sn=Math.sin(a);
+      n.tx=CX+c*R_T; n.ty=CY+sn*R_T*0.82;
+      n.ox=CX; n.oy=CY;
+      n.to=1; n.ts=1; n.name=role;
+      n.txt.textContent='';
+      const side = Math.abs(c)>.3;
+      const anc  = side ? (c>0?'start':'end') : 'middle';
+      const lx   = n.tx + (side ? (c>0?26:-26) : 0);
+      const ly   = side ? (fte? n.ty-3 : n.ty+4) : (sn<0 ? n.ty-44 : n.ty+36);
+      const rows = fte ? [[role,isAI?'vlbl ai':'vlbl',0],[fte,'vfte',13]]
+                       : [[role,'vlbl ai',0]];
+      rows.forEach(([txt,cls,dy])=>{
         const t=document.createElementNS(NS,'text');
-        t.setAttribute('class','vlbl');
-        t.setAttribute('text-anchor', c>.3?'start':c<-.3?'end':'middle');
+        t.setAttribute('class',cls);
+        t.setAttribute('text-anchor',anc);
         t.setAttribute('x',lx.toFixed(1));
-        t.setAttribute('y',(ly + (sn<-0.3?-6: sn>0.3?14:4)).toFixed(1));
-        t.setAttribute('class','vlbl ai');
-        t.textContent='AI '+P[j][0];
+        t.setAttribute('y',(ly+dy).toFixed(1));
+        t.textContent=txt;
         gLab.appendChild(t);
-      }
+      });
     });
+    nodes.forEach((n,idx)=>{ if(used.has(idx)) return;
+      n.to=0; n.ts=.3; n.tx=CX; n.ty=CY; n.ox=CX; n.oy=CY; n.txt.textContent=''; });
     settle();
   }
-  render(KITS[1]);          /* Digital Product Build — five paired seats */
+  render();
   return { render };
 })();
 
@@ -1995,49 +1998,43 @@ const Cfg = (function(){
   const box=$('#ownChips'); if(!box) return;
   /* every discipline the catalogue staffs, named once */
   const seen=new Set();
-  KITS.forEach(k=>k.pairs.forEach(p=>seen.add(p[0])));
-  [...seen].forEach(n=>box.appendChild(el('span','ow__chip',n)));
+  PODS.forEach(k=>k.team.forEach(r=>seen.add(r)));
+  const roles=[...seen];
+  /* two copies so the loop is seamless at -50% */
+  const track=el('div','ow__track');
+  roles.concat(roles).forEach(n=>track.appendChild(el('span','ow__chip',n)));
+  box.appendChild(track);
 })();
 
 /* ═══════════════════════════════════════════════════════════
-   THE CHOOSER — the ten POD kits, each opened out into the
-   paired seats and the deliverables it comes with.
+   THE CHOOSER — the five pods, each opened out into its team,
+   what it solves and the skills behind it.
    ═══════════════════════════════════════════════════════════ */
 
 (function(){
-  const list=$('#chList'), q=$('#chQ'), out=$('#chOut'), seats=$('#chSeats'),
+  const list=$('#chList'), q=$('#chQ'),
         dels=$('#chDels'), kick=$('#chKick'), shortp=$('#chShort'),
         panel=$('.ch__panel'),
         go=$('#chGo'), box=$('.chooser'), custom=$('#chCustom');
   if(!list||!q) return;
-  const fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
   let cur=-1;
-
   const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  /* one row per augmented seat: the specialist, and the AI agent beside them */
-  /* every AI name ends in "Agent" — the column heading already says so */
-  const ai=n=>n.replace(/\s+Agent$/,'');
-  function seatRows(k){
-    return '<div class="seat seat--h"><span>Specialist</span><i>AI agent</i></div>'+
-      k.pairs.map(pr=>'<div class="seat"><span>'+esc(pr[1])+'</span>'+
-        '<i>'+esc(ai(pr[3]))+'</i></div>').join('');
-  }
-  function delList(k){ return k.dels.slice(0,2).map(d=>'<li>'+esc(d)+'</li>').join(''); }
 
-  KITS.forEach((k,i)=>{
+  const solveList=k=>'<h4>It solves</h4><ul>'+
+    k.solves.slice(0,3).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>';
+
+  PODS.forEach((k,i)=>{
     const item=el('div','ch__item');
     const b=el('button','ch__o'); b.type='button'; b.dataset.i=i;
     b.setAttribute('role','option');
     b.setAttribute('aria-selected', i===0?'true':'false');
     b.innerHTML='<u>'+k.no+'</u><b>'+esc(k.n)+'</b>'+
-      '<s>'+esc(k.cat)+'</s><em>'+k.pairs.length+' × 1+1</em>';
-    /* the same facts, inline — this is what shows when the layout stacks */
+      '<s>'+esc(k.d)+'</s>';
     const d=el('div','ch__d');
     d.innerHTML=
-      '<p class="ch__short">'+esc(k.short)+'</p>'+
-      '<p class="ch__out">'+esc(k.out)+'</p>'+
-      '<div class="ch__seats">'+seatRows(k)+'</div>'+
-      '<div class="ch__dels"><h4>You receive</h4><ul>'+delList(k)+'</ul></div>'+
+      '<p class="ch__short">'+esc(k.d)+'</p>'+
+      '<div class="ch__dels">'+solveList(k)+'</div>'+
+      '<p class="ch__lib"><b>Truminds AI Skill Library</b> '+esc(k.skills)+'</p>'+
       '<button class="ch__dgo" type="button" data-go="'+i+'">Start with this pod'+
         '<svg viewBox="0 0 12 12" fill="none" width="11" height="11" aria-hidden="true">'+
         '<path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" '+
@@ -2046,21 +2043,16 @@ const Cfg = (function(){
     list.appendChild(item);
   });
 
-  /* The old swap faded the panel out, then wrote the new kit in on a 190ms
-     timer.  Sweeping the pointer down ten rows queued ten of those timers,
-     so the panel stuttered and sometimes settled on a row you had already
-     left.  Now the content is written immediately and a short CSS animation
-     is replayed — no timers, nothing to land out of order. */
-  const panes=[kick,q,shortp,out,seats,dels];
+  const lib=$('#chLib');
+  const panes=[kick,q,shortp,dels,lib];
   function paint(i){
-    const k=KITS[i];
-    kick.textContent='POD '+k.no+' · '+k.cat;
+    const k=PODS[i];
+    kick.textContent='POD '+k.no;
     q.textContent=k.n;
-    shortp.textContent=k.short;
-    out.textContent=k.out;
-    seats.innerHTML=seatRows(k);
-    dels.innerHTML=delList(k);
-    if(!RM) panes.forEach(n=>{ n.style.animation='none';
+    shortp.textContent=k.d;
+    dels.innerHTML=solveList(k);
+    lib.innerHTML='<b>Truminds AI Skill Library</b> '+esc(k.skills);
+    if(!RM) panes.forEach(n=>{ if(!n) return; n.style.animation='none';
       void n.offsetWidth; n.style.animation=''; });
   }
   function show(i){
@@ -2077,7 +2069,6 @@ const Cfg = (function(){
     const g=e.target.closest('[data-go]'); if(g){ take(+g.dataset.go); return; }
     const b=e.target.closest('.ch__o'); if(!b) return;
     const i=+b.dataset.i;
-    /* on the stacked layout the row is a disclosure: tapping the open one shuts it */
     if(TOUCH && i===cur){ cur=-1; b.setAttribute('aria-selected','false');
       b.setAttribute('aria-expanded','false'); return; }
     show(i);
@@ -2086,8 +2077,6 @@ const Cfg = (function(){
       if(r.top<70) Scroll.to(r.top+scrollY-80);
     });
   });
-  /* a little hover intent, so crossing rows on the way somewhere does not
-     repaint the panel ten times */
   let hoverT=0;
   if(!TOUCH){
     list.addEventListener('pointerover',e=>{
@@ -2100,9 +2089,9 @@ const Cfg = (function(){
   }
   list.addEventListener('keydown',e=>{
     let n=null;
-    if(e.key==='ArrowDown') n=(cur+1)%KITS.length;
-    else if(e.key==='ArrowUp') n=(cur-1+KITS.length)%KITS.length;
-    else if(e.key==='Home') n=0; else if(e.key==='End') n=KITS.length-1;
+    if(e.key==='ArrowDown') n=(cur+1)%PODS.length;
+    else if(e.key==='ArrowUp') n=(cur-1+PODS.length)%PODS.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=PODS.length-1;
     if(n===null) return;
     e.preventDefault(); $$('.ch__o',list)[n].focus(); show(n);
   });
@@ -2126,7 +2115,7 @@ const Cfg = (function(){
     panel.style.minHeight='0px';
     panel.style.height='auto';
     let max=0;
-    for(let i=0;i<KITS.length;i++){ paint(i); max=Math.max(max,panel.scrollHeight); }
+    for(let i=0;i<PODS.length;i++){ paint(i); max=Math.max(max,panel.scrollHeight); }
     panel.style.height='';
     panel.style.minHeight=(Math.ceil(max)+1)+'px';   /* +1 kills a sub-pixel wobble */
     paint(keep<0?0:keep);
@@ -2190,27 +2179,23 @@ const Cfg = (function(){
 
   /* ── right: the pod — three people, two AI agents ── */
   /* the same roster the pod diagram shows, so the two agree */
-  /* the same pod the diagram above shows: one specialist + one AI agent
-     per seat, paired, both names written out.  The FDE is not a paired
-     seat, so it is not in here. */
-  const SEATS=KITS[1].pairs;
-  const RY=200, STEP=480/SEATS.length, R=14;
-  SEATS.forEach((pr,i)=>{
-    const cx=20+STEP*(i+0.5), hx=cx-17, ax=cx+17;
-    gRn.appendChild(mk('path',{d:`M${hx+R+2} ${RY} H${ax-R-2}`,
-      stroke:'rgba(255,255,255,.3)','stroke-width':1}));
-    gRn.appendChild(mk('circle',{cx:hx,cy:RY,r:R,fill:'none',
-      stroke:'rgba(255,255,255,.26)','stroke-width':1.2}));
-    gRn.appendChild(person(hx,RY,null,0.78));
-    gRn.appendChild(mk('circle',{cx:ax,cy:RY,r:R,fill:'rgba(61,220,151,.14)',
-      stroke:'rgba(61,220,151,.75)','stroke-width':1.2}));
-    gRn.appendChild(agent(ax,RY,0.72));
-    const t=mk('text',{x:cx,y:RY+32,'text-anchor':'middle',class:'sw__nl'});
-    t.textContent=pr[0];
-    gRn.appendChild(t);
-    const t2=mk('text',{x:cx,y:RY+45,'text-anchor':'middle',class:'sw__nl sw__nl--ai'});
-    t2.textContent='AI '+pr[0];
-    gRn.appendChild(t2);
+  /* the same pod the diagram above shows: three people, five agents, one row */
+  const SEATS=[['FDE',0],['DevOps',0],['QA',0],
+               ['AI Full-stack Agent',1],['AI DevOps Agent',1],['AI Developer',1],
+               ['AI Tester Agent',1],['AI Automation Agent',1]];
+  const BX=4, BW=512, RY=196, STEP=BW/SEATS.length, R=12;
+  SEATS.forEach(([role,ai],i)=>{
+    const cx=BX+STEP*(i+0.5);
+    gRn.appendChild(mk('circle',{cx,cy:RY,r:R,
+      fill: ai?'rgba(61,220,151,.14)':'none',
+      stroke: ai?'rgba(61,220,151,.75)':'rgba(255,255,255,.26)','stroke-width':1.2}));
+    gRn.appendChild(ai ? agent(cx,RY,0.68) : person(cx,RY,null,0.72));
+    wrapRole(role).forEach((txt,n)=>{
+      if(!txt) return;
+      const t=mk('text',{x:cx,y:RY+27+n*11,'text-anchor':'middle',
+        class:'sw__nl'+(ai?' sw__nl--ai':'')});
+      t.textContent=txt; gRn.appendChild(t);
+    });
   });
 
   /* ── pulses ── */
